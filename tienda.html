@@ -1,30 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030816">
+  <meta name="description" content="ALERTA360 - Catálogo de productos de seguridad tecnológica">
   <title>ALERTA360 | Tienda</title>
-  <link rel="stylesheet" href="acceso.css">
+
   <link rel="stylesheet" href="tienda.css">
+
+  <script src="auth.js"></script>
+  <script>
+    requerirSesion();
+  </script>
 </head>
+
 <body>
 
+  <!-- BARRA DE NAVEGACIÓN -->
   <header class="barra">
-    <a href="#inicio" class="logo"><span class="punto"></span>ALERTA<span class="num">360</span></a>
+
+    <a href="#" data-vista="inicio" class="logo">
+      <span class="punto"></span>
+      ALERTA<span class="num">360</span>
+    </a>
+
     <nav>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#kits">Kits</a>
-      <a href="#asesor">Asesor IA</a>
+      <a href="#" data-vista="inicio">Inicio</a>
+      <a href="#" data-vista="catalogo">Catálogo</a>
+      <a href="#" data-abrir-chat>Asesor IA</a>
+      <a href="#" data-vista="admin" id="nav-admin" hidden>Admin</a>
     </nav>
-    <a href="#catalogo" class="btn-carrito">🛒 <span id="contador-carrito">0</span></a>
-    <a href="index.html" class="btn-salir">Cerrar sesión</a>
+
+    <a href="#" data-vista="catalogo" class="btn-carrito">
+      🛒 <span id="contador-carrito">0</span>
+    </a>
+
+    <span id="usuario-nombre" class="usuario"></span>
+
+    <button type="button" id="btn-salir" class="btn-salir">
+      Cerrar sesión
+    </button>
+
   </header>
 
   <main>
 
-    <section id="inicio" class="hero">
+    <!-- INICIO -->
+    <section id="vista-inicio" class="hero vista-pag">
 
-      <!-- Escudo neón -->
       <svg class="escudo" viewBox="0 0 200 240" aria-hidden="true">
         <defs>
           <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
@@ -32,21 +57,40 @@
             <stop offset="100%" stop-color="#2f6bff"/>
           </linearGradient>
         </defs>
-        <path d="M100 8 L188 40 V120 C188 175 150 214 100 232 C50 214 12 175 12 120 V40 Z"
-              fill="rgba(47,107,255,.12)" stroke="url(#neon)" stroke-width="6"/>
-        <path d="M62 120 L90 148 L140 92" fill="none"
-              stroke="url(#neon)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <path
+          d="M100 8 L188 40 V120 C188 175 150 214 100 232 C50 214 12 175 12 120 V40 Z"
+          fill="rgba(47,107,255,.12)"
+          stroke="url(#neon)"
+          stroke-width="6"
+        />
+
+        <path
+          d="M62 120 L90 148 L140 92"
+          fill="none"
+          stroke="url(#neon)"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
 
       <h1 class="titulo">ALERTA<span>360</span></h1>
-      <p class="subtitulo">Seguridad tecnológica inteligente para tu hogar, negocio u oficina</p>
+
+      <p class="subtitulo">
+        Seguridad tecnológica inteligente para tu hogar, negocio u oficina
+      </p>
 
       <div class="acciones">
-        <a href="#catalogo" class="btn-neon">Ver catálogo</a>
-        <a href="#asesor" class="btn-vidrio">🤖 Hablar con el asesor</a>
+        <a href="#" data-vista="catalogo" class="btn-neon">
+          Ver catálogo
+        </a>
+
+        <a href="#" data-abrir-chat class="btn-vidrio">
+          🤖 Hablar con el asesor
+        </a>
       </div>
 
-      <!-- Tarjetas de cristal -->
       <div class="servicios">
         <div class="servicio"><span>🛡️</span>Seguridad</div>
         <div class="servicio"><span>📹</span>Vigilancia</div>
@@ -57,35 +101,104 @@
     </section>
 
     <!-- CATÁLOGO -->
-<section id="catalogo" class="seccion catalogo-claro">
+    <section id="vista-catalogo" class="catalogo-claro vista-pag" hidden>
 
-  <div class="cat-tiles" id="categorias"></div>
+      <div class="catalogo-encabezado">
+        <span class="catalogo-etiqueta">ALERTA360 · SEGURIDAD TECNOLÓGICA</span>
+        <h1>Explora nuestro <span>catálogo</span></h1>
+        <p>Encuentra soluciones para proteger tu hogar y negocio.</p>
+      </div>
 
-  <div class="cat-cabecera">
-    <h2 id="titulo-catalogo">PRODUCTOS DESTACADOS</h2>
-    <div class="tabs" id="tabs"></div>
-    <input type="search" id="buscador" class="buscador" placeholder="Buscar producto...">
-  </div>
+      <div class="cat-tiles" id="categorias"></div>
 
-  <div class="rejilla" id="lista-productos"></div>
-  <p id="sin-resultados" class="vacio" hidden>No encontramos productos con ese filtro.</p>
+      <div class="cat-cabecera">
+        <h2>NUESTROS PRODUCTOS</h2>
 
-  <div class="beneficios">
-    <div><strong>🏅 Garantía</strong><small>En todos los productos</small></div>
-    <div><strong>🚚 Envíos rápidos</strong><small>A toda Colombia</small></div>
-    <div><strong>🔄 Devoluciones fáciles</strong><small>Cambios sin complicaciones</small></div>
-    <div><strong>🎧 Asesoría técnica</strong><small>Te ayudamos a elegir</small></div>
-    <div><strong>🔒 Pagos seguros</strong><small>PSE, tarjetas y efectivo</small></div>
-  </div>
+        <input
+          type="search"
+          id="buscador"
+          class="buscador"
+          placeholder="🔎 Buscar producto..."
+          aria-label="Buscar productos"
+        >
+      </div>
 
-</section>
+      <div id="lista-productos"></div>
 
-    <section id="kits" class="seccion">
-      <h2>Kits de <span>seguridad</span></h2>
+      <p id="sin-resultados" class="vacio" hidden>
+        No encontramos productos con ese filtro.
+      </p>
+
+      <div class="beneficios">
+        <div>
+          <strong>🏅 Garantía</strong>
+          <small>En todos los productos</small>
+        </div>
+
+        <div>
+          <strong>🚚 Envíos rápidos</strong>
+          <small>A toda Colombia</small>
+        </div>
+
+        <div>
+          <strong>🔄 Devoluciones fáciles</strong>
+          <small>Cambios sin complicaciones</small>
+        </div>
+
+        <div>
+          <strong>🎧 Asesoría técnica</strong>
+          <small>Te ayudamos a elegir</small>
+        </div>
+
+        <div>
+          <strong>🔒 Pagos seguros</strong>
+          <small>PSE, tarjetas y efectivo</small>
+        </div>
+      </div>
+
     </section>
 
-    <section id="asesor" class="seccion">
-      <h2>Asesor <span>virtual</span></h2>
+    <!-- ADMINISTRADOR -->
+    <section id="vista-admin" class="seccion vista-pag" hidden>
+
+      <h2>Panel de <span>administrador</span></h2>
+
+      <p class="seccion-sub">
+        Agrega o elimina productos del catálogo.
+      </p>
+
+      <form id="form-producto" class="panel">
+
+        <input name="nombre" type="text" required
+          placeholder="Nombre del producto">
+
+        <input name="categoria" type="text" required
+          list="lista-cats" placeholder="Categoría">
+
+        <datalist id="lista-cats">
+          <option value="Cámaras"></option>
+          <option value="Alarmas"></option>
+          <option value="Sensores"></option>
+        </datalist>
+
+        <input name="precio" type="number" min="1000"
+          step="1000" required placeholder="Precio (COP)">
+
+        <input name="icono" type="text" maxlength="4"
+          placeholder="Emoji (ej: 📷)">
+
+        <button type="submit" class="btn-neon">
+          Agregar producto
+        </button>
+
+      </form>
+
+      <div class="panel" id="admin-lista"></div>
+
+      <button type="button" id="btn-restaurar" class="btn-vidrio">
+        Restaurar catálogo original
+      </button>
+
     </section>
 
   </main>
@@ -94,6 +207,67 @@
     <p>© 2026 ALERTA360 · Proyecto académico</p>
   </footer>
 
+  <!-- BOTÓN FLOTANTE DEL ASESOR -->
+  <button
+    type="button"
+    id="chat-burbuja"
+    class="chat-burbuja"
+    aria-label="Abrir asesor virtual"
+    title="Hablar con el asesor"
+  >
+    🤖
+    <span class="chat-punto"></span>
+  </button>
+
+  <!-- VENTANA DEL ASESOR -->
+  <div id="chat-panel" class="chat-panel" hidden>
+
+    <div class="chat-cab">
+      <div class="chat-identidad">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <strong>Asesor ALERTA360</strong>
+          <small><span class="estado-chat"></span> En línea</small>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="chat-cerrar"
+        aria-label="Cerrar chat"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="chat-log" id="chat-log"></div>
+
+    <div class="chat-chips">
+      <button type="button" data-q="Quiero proteger mi casa">🏠 Mi casa</button>
+      <button type="button" data-q="Necesito seguridad para mi negocio">🏪 Mi negocio</button>
+      <button type="button" data-q="Tengo 200 mil de presupuesto">💰 $200.000</button>
+      <button type="button" data-q="¿Cómo puedo pagar?">💳 ¿Cómo pago?</button>
+    </div>
+
+    <form class="chat-form" id="chat-form">
+
+      <input
+        type="text"
+        id="chat-input"
+        placeholder="Escribe tu mensaje..."
+        autocomplete="off"
+      >
+
+      <button type="submit" class="chat-enviar" aria-label="Enviar mensaje">
+        ➤
+      </button>
+
+    </form>
+
+  </div>
+
   <script src="tienda.js"></script>
+
 </body>
 </html>
+

@@ -1,23 +1,33 @@
 
 /* =========================================
-   ALERTA360 - ACCESO NEON
-   Diseño estático con cámaras decorativas
+   ALERTA360 - ACCESO
+   Diseño tecnológico azul y cian neón
+   Versión organizada y responsive
 ========================================= */
+
+/* ---------- Variables ---------- */
 
 :root {
   --fondo: #020713;
   --azul: #1265ff;
+  --azul-claro: #087bff;
   --cian: #00eaff;
   --texto: #edf5ff;
   --texto-suave: #9bb5d9;
-  --panel: rgba(3, 13, 32, 0.96);
+  --panel: rgba(3, 13, 32, 0.97);
   --borde: rgba(0, 210, 255, 0.55);
 }
+
+/* ---------- Configuración general ---------- */
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -27,31 +37,49 @@ body {
   background: var(--fondo);
 }
 
-/* FONDO */
+/* =========================================
+   FONDO TECNOLÓGICO
+========================================= */
 
 .acceso {
   min-height: 100vh;
   width: 100%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 35px 20px;
+
+  padding: 40px 20px;
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
 
   background:
-    radial-gradient(ellipse at 50% 50%,
-      rgba(0, 70, 155, 0.25), transparent 55%),
-    radial-gradient(ellipse at 5% 15%,
-      rgba(0, 160, 255, 0.17), transparent 32%),
-    radial-gradient(ellipse at 95% 85%,
-      rgba(0, 90, 255, 0.2), transparent 32%),
-    linear-gradient(135deg, #01040c, #07152c 50%, #010611);
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(0, 70, 155, 0.25),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 5% 15%,
+      rgba(0, 160, 255, 0.17),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 95% 85%,
+      rgba(0, 90, 255, 0.2),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #01040c,
+      #07152c 50%,
+      #010611
+    );
 }
 
-/* CUADRÍCULA TECNOLÓGICA */
+/* Cuadrícula tecnológica */
 
 .acceso::before {
   content: "";
@@ -61,13 +89,20 @@ body {
   pointer-events: none;
 
   background:
-    linear-gradient(rgba(0, 190, 255, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 190, 255, .045) 1px, transparent 1px);
+    linear-gradient(
+      rgba(0, 190, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 190, 255, 0.045) 1px,
+      transparent 1px
+    );
 
   background-size: 55px 55px;
 }
 
-/* DESTELLOS Y RAYOS ESTÁTICOS */
+/* Destellos de iluminación */
 
 .acceso::after {
   content: "";
@@ -77,29 +112,544 @@ body {
   pointer-events: none;
 
   background:
-    linear-gradient(125deg, transparent 17%, rgba(0, 225, 255, .85) 17.15%, transparent 17.35%),
-    linear-gradient(235deg, transparent 34%, rgba(0, 110, 255, .8) 34.15%, transparent 34.35%),
-    linear-gradient(145deg, transparent 51%, rgba(0, 225, 255, .65) 51.15%, transparent 51.35%),
-    linear-gradient(35deg, transparent 68%, rgba(0, 110, 255, .75) 68.15%, transparent 68.35%),
-    radial-gradient(ellipse at 10% 50%, rgba(0, 190, 255, .16), transparent 30%),
-    radial-gradient(ellipse at 90% 50%, rgba(0, 90, 255, .18), transparent 30%);
+    radial-gradient(
+      ellipse at 10% 50%,
+      rgba(0, 190, 255, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 90% 50%,
+      rgba(0, 90, 255, 0.18),
+      transparent 30%
+    );
 
   filter:
     drop-shadow(0 0 5px #00cfff)
     drop-shadow(0 0 12px #006aff);
 }
 
-/* CÁMARAS */
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
+
+.acceso-caja {
+  width: 100%;
+  max-width: 490px;
+
+  position: relative;
+  z-index: 2;
+
+  padding: 34px 38px 28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(3, 18, 42, 0.98),
+      rgba(2, 10, 27, 0.98)
+    );
+
+  border: 1.5px solid rgba(0, 210, 255, 0.75);
+  border-radius: 23px;
+
+  box-shadow:
+    0 0 12px rgba(0, 225, 255, 0.35),
+    0 0 35px rgba(0, 110, 255, 0.25),
+    0 0 75px rgba(0, 90, 255, 0.12),
+    inset 0 0 25px rgba(0, 120, 255, 0.07),
+    0 25px 70px rgba(0, 0, 0, 0.55);
+
+  backdrop-filter: blur(15px);
+}
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.avatar-usuario {
+  width: 78px;
+  height: 78px;
+
+  margin: 0 auto 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: var(--cian);
+  background: rgba(0, 130, 255, 0.12);
+
+  border: 2px solid rgba(0, 205, 255, 0.75);
+
+  box-shadow:
+    0 0 12px rgba(0, 225, 255, 0.35),
+    inset 0 0 15px rgba(0, 160, 255, 0.15);
+}
+
+.avatar-usuario svg {
+  width: 42px;
+  height: 42px;
+}
+
+/* =========================================
+   ENCABEZADO ALERTA360
+========================================= */
+
+.encabezado-acceso {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.encabezado-acceso h1 {
+  color: var(--texto);
+
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  margin-bottom: 6px;
+}
+
+.encabezado-acceso h1 span {
+  color: var(--cian);
+}
+
+.encabezado-acceso p {
+  color: var(--texto-suave);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PESTAÑAS
+========================================= */
+
+.pestanas {
+  display: flex;
+  gap: 5px;
+
+  padding: 5px;
+  margin-bottom: 27px;
+
+  background: rgba(0, 5, 17, 0.85);
+
+  border: 1px solid rgba(50, 120, 200, 0.45);
+  border-radius: 30px;
+}
+
+.pestana {
+  flex: 1;
+
+  padding: 12px 10px;
+
+  border: none;
+  border-radius: 25px;
+
+  color: #a9c0e4;
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.pestana:hover {
+  color: white;
+}
+
+.pestana.activa {
+  color: white;
+
+  background: linear-gradient(
+    110deg,
+    #087bff,
+    #00a9e8
+  );
+
+  box-shadow: 0 0 12px rgba(0, 190, 255, 0.4);
+}
+
+/* =========================================
+   FORMULARIOS
+========================================= */
+
+.vista[hidden] {
+  display: none !important;
+}
+
+.vista h2 {
+  margin-bottom: 7px;
+
+  color: var(--texto);
+
+  text-align: center;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.subtitulo {
+  margin-bottom: 24px;
+
+  color: var(--texto-suave);
+
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Etiquetas */
+
+.vista label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #dceaff;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Campos */
+
+.vista input {
+  width: 100%;
+  height: 50px;
+
+  margin-bottom: 17px;
+  padding: 0 16px;
+
+  color: white;
+  background: rgba(0, 5, 18, 0.85);
+
+  border: 1.5px solid rgba(110, 160, 220, 0.45);
+  border-radius: 11px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition: all 0.2s ease;
+}
+
+.vista input:focus {
+  border-color: var(--cian);
+
+  box-shadow: 0 0 12px rgba(0, 225, 255, 0.22);
+}
+
+.vista input::placeholder {
+  color: #8198b8;
+}
+
+.vista input:hover:not(:focus) {
+  border-color: rgba(0, 190, 255, 0.7);
+}
+
+/* =========================================
+   CONTRASEÑA
+========================================= */
+
+.campo-clave {
+  position: relative;
+}
+
+.campo-clave input {
+  padding-right: 55px;
+}
+
+.ver-clave {
+  position: absolute;
+
+  top: 12px;
+  right: 14px;
+
+  min-width: 30px;
+  min-height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  color: var(--cian);
+
+  cursor: pointer;
+  font-size: 17px;
+
+  transition: color 0.2s ease;
+}
+
+.ver-clave:hover {
+  color: white;
+}
+
+/* =========================================
+   ENLACES
+========================================= */
+
+.enlace {
+  display: block;
+
+  margin: 0 0 20px;
+
+  color: var(--cian);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  text-align: right;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.enlace:hover,
+.texto-registro a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+========================================= */
+
+.btn {
+  width: 100%;
+  min-height: 52px;
+
+  border: none;
+  border-radius: 30px;
+
+  color: white;
+
+  background: linear-gradient(
+    105deg,
+    #00bce9,
+    #0872ff
+  );
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 14px rgba(0, 225, 255, 0.3),
+    0 0 28px rgba(0, 90, 255, 0.18);
+
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.13);
+
+  box-shadow:
+    0 0 18px rgba(0, 225, 255, 0.45),
+    0 0 32px rgba(0, 90, 255, 0.28);
+
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.mensaje {
+  min-height: 18px;
+
+  margin-top: 12px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.mensaje.error {
+  color: #ff647c;
+}
+
+.mensaje.ok {
+  color: #4ade80;
+}
+
+/* =========================================
+   SEPARADOR
+========================================= */
+
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin: 22px 0 13px;
+
+  color: #d5e5ff;
+  font-size: 12px;
+}
+
+.separador::before,
+.separador::after {
+  content: "";
+
+  flex: 1;
+  height: 1px;
+
+  background: rgba(150, 190, 240, 0.4);
+}
+
+/* =========================================
+   REGISTRO
+========================================= */
+
+.texto-registro {
+  text-align: center;
+
+  color: #d6e5ff;
+
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.texto-registro a {
+  margin-left: 5px;
+
+  color: var(--cian);
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+/* =========================================
+   PIE DE SEGURIDAD
+========================================= */
+
+.seguridad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 45px;
+  padding: 10px;
+
+  color: #c3d5ef;
+
+  background: rgba(0, 100, 190, 0.09);
+
+  border: 1px solid rgba(0, 145, 255, 0.4);
+  border-radius: 12px;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+.seguridad span {
+  color: var(--cian);
+  font-size: 20px;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cian);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .acceso {
+    padding: 25px 15px;
+  }
+
+  .acceso-caja {
+    max-width: 440px;
+    padding: 29px 24px 25px;
+  }
+
+  .avatar-usuario {
+    width: 70px;
+    height: 70px;
+  }
+
+  .avatar-usuario svg {
+    width: 37px;
+    height: 37px;
+  }
+
+  .encabezado-acceso h1 {
+    font-size: 25px;
+  }
+
+  .vista h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 380px) {
+  .acceso-caja {
+    padding: 25px 18px 22px;
+  }
+
+  .pestana {
+    padding: 11px 7px;
+    font-size: 13px;
+  }
+
+  .vista input {
+    height: 47px;
+  }
+
+  .encabezado-acceso h1 {
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   MOVIMIENTO REDUCIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   CÁMARAS DECORATIVAS
+========================================= */
 
 .camara {
   position: absolute;
   z-index: 1;
-  width: 255px;
+  width: 245px;
   pointer-events: none;
 
   filter:
-    drop-shadow(0 0 12px rgba(0, 180, 255, .35))
-    drop-shadow(0 0 25px rgba(0, 100, 255, .2));
+    drop-shadow(0 0 12px rgba(0, 180, 255, 0.35))
+    drop-shadow(0 0 25px rgba(0, 100, 255, 0.2));
 }
 
 .camara svg {
@@ -120,298 +670,12 @@ body {
   transform: rotate(170deg);
 }
 
-/* TARJETA */
-
-.acceso-caja {
-  width: 100%;
-  max-width: 620px;
-  position: relative;
-  z-index: 2;
-
-  padding: 30px 46px 25px;
-
-  background:
-    linear-gradient(145deg,
-      rgba(3, 18, 42, .98),
-      rgba(2, 10, 27, .98));
-
-  border: 2px solid rgba(0, 210, 255, .75);
-  border-radius: 25px;
-
-  box-shadow:
-    0 0 12px rgba(0, 225, 255, .5),
-    0 0 35px rgba(0, 110, 255, .32),
-    0 0 75px rgba(0, 90, 255, .18),
-    inset 0 0 25px rgba(0, 120, 255, .08),
-    0 25px 70px rgba(0, 0, 0, .65);
-
-  backdrop-filter: blur(15px);
-}
-
-/* AVATAR */
-
-.avatar-usuario {
-  width: 88px;
-  height: 88px;
-  margin: 0 auto 20px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-  color: var(--cian);
-
-  background: rgba(0, 130, 255, .12);
-  border: 2px solid rgba(0, 205, 255, .75);
-
-  box-shadow:
-    0 0 12px rgba(0, 225, 255, .5),
-    inset 0 0 15px rgba(0, 160, 255, .2);
-}
-
-.avatar-usuario svg {
-  width: 47px;
-  height: 47px;
-}
-
-/* PESTAÑAS */
-
-.pestanas {
-  display: flex;
-  gap: 5px;
-  padding: 4px;
-  margin-bottom: 25px;
-
-  background: rgba(0, 5, 17, .9);
-  border: 1px solid rgba(50, 120, 200, .5);
-  border-radius: 30px;
-}
-
-.pestana {
-  flex: 1;
-  padding: 12px 10px;
-
-  border: none;
-  border-radius: 25px;
-
-  color: #a9c0e4;
-  background: transparent;
-
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.pestana.activa {
-  color: white;
-  background: linear-gradient(110deg, #087bff, #00a9e8);
-
-  box-shadow:
-    0 0 12px rgba(0, 190, 255, .45);
-}
-
-/* FORMULARIOS */
-
-.vista[hidden] {
-  display: none !important;
-}
-
-.vista h2 {
-  margin-bottom: 5px;
-  text-align: center;
-  font-size: 29px;
-  font-weight: 700;
-}
-
-.subtitulo {
-  margin-bottom: 25px;
-  color: var(--texto-suave);
-  text-align: center;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.vista label {
-  display: block;
-  margin-bottom: 7px;
-  color: #dceaff;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.vista input {
-  width: 100%;
-  height: 53px;
-  margin-bottom: 17px;
-  padding: 0 17px;
-
-  color: white;
-  background: rgba(0, 5, 18, .85);
-
-  border: 1.5px solid rgba(110, 160, 220, .55);
-  border-radius: 13px;
-  outline: none;
-
-  font-size: 15px;
-}
-
-.vista input:focus {
-  border-color: var(--cian);
-  box-shadow: 0 0 12px rgba(0, 225, 255, .25);
-}
-
-.vista input::placeholder {
-  color: #8198b8;
-}
-
-/* CONTRASEÑA */
-
-.campo-clave {
-  position: relative;
-}
-
-.campo-clave input {
-  padding-right: 55px;
-}
-
-.ver-clave {
-  position: absolute;
-  top: 13px;
-  right: 15px;
-
-  border: none;
-  background: transparent;
-  color: var(--cian);
-  cursor: pointer;
-  font-size: 17px;
-}
-
-/* ENLACES */
-
-.enlace {
-  display: block;
-  margin: 0 0 20px;
-
-  color: var(--cian);
-  font-size: 14px;
-  text-align: right;
-  text-decoration: none;
-}
-
-.enlace:hover,
-.texto-registro a:hover {
-  text-decoration: underline;
-}
-
-/* BOTÓN PRINCIPAL */
-
-.btn {
-  width: 100%;
-  min-height: 55px;
-  border: none;
-  border-radius: 30px;
-
-  color: white;
-  background: linear-gradient(105deg, #00bce9, #0872ff);
-
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-
-  box-shadow:
-    0 0 14px rgba(0, 225, 255, .4),
-    0 0 28px rgba(0, 90, 255, .25);
-}
-
-.btn:hover {
-  filter: brightness(1.13);
-}
-
-/* MENSAJES */
-
-.mensaje {
-  margin-top: 13px;
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-/* SEPARADOR */
-
-.separador {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin: 22px 0 12px;
-  color: #d5e5ff;
-}
-
-.separador::before,
-.separador::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(150, 190, 240, .55);
-}
-
-/* REGISTRO */
-
-.texto-registro {
-  text-align: center;
-  color: #d6e5ff;
-  font-size: 15px;
-  margin-bottom: 20px;
-}
-
-.texto-registro a {
-  margin-left: 8px;
-  color: var(--cian);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* PIE DE SEGURIDAD */
-
-.seguridad {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-
-  min-height: 49px;
-  padding: 10px;
-
-  color: #c3d5ef;
-  background: rgba(0, 100, 190, .09);
-
-  border: 1px solid rgba(0, 145, 255, .45);
-  border-radius: 13px;
-
-  font-size: 13px;
-  text-align: center;
-}
-
-.seguridad span {
-  color: var(--cian);
-  font-size: 22px;
-}
-
-/* RESPONSIVE */
+/* Adaptación a pantallas pequeñas */
 
 @media (max-width: 700px) {
-  .acceso {
-    padding: 25px 15px;
-  }
-
-  .acceso-caja {
-    max-width: 480px;
-    padding: 28px 23px;
-  }
-
   .camara {
     width: 145px;
-    opacity: .55;
+    opacity: 0.65;
   }
 
   .camara-izquierda {
@@ -423,32 +687,11 @@ body {
     right: -35px;
     bottom: -12px;
   }
-
-  .avatar-usuario {
-    width: 72px;
-    height: 72px;
-  }
-
-  .vista h2 {
-    font-size: 24px;
-  }
 }
 
 @media (max-width: 400px) {
-  .acceso-caja {
-    padding: 24px 17px;
-  }
-
   .camara {
     width: 105px;
-    opacity: .35;
-  }
-
-  .pestana {
-    font-size: 13px;
-  }
-
-  .vista input {
-    height: 48px;
+    opacity: 0.4;
   }
 }

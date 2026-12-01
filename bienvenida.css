@@ -1,10 +1,20 @@
 
+/* ========================================
+   ALERTA360 - PÁGINA DE BIENVENIDA
+   Diseño oscuro azul y neón
+======================================== */
+
 :root {
-  --fondo: #030816;
   --azul: #2f6bff;
-  --cian: #00d4ff;
+  --azul-oscuro: #1746c7;
+  --azul-claro: #102b50;
+  --blanco: #e8f0ff;
+  --gris-fondo: #030816;
+  --gris-texto: #a8bad5;
   --texto: #e8f0ff;
 }
+
+/* ---------- Configuración general ---------- */
 
 * {
   box-sizing: border-box;
@@ -12,178 +22,303 @@
   padding: 0;
 }
 
-body {
-  min-height: 100vh;
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: var(--texto);
-  background: var(--fondo);
+html {
+  scroll-behavior: smooth;
 }
 
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--gris-fondo);
+}
+
+/* ---------- Barra superior ---------- */
+
 .barra {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
-  padding: 22px 6%;
+  min-height: 76px;
+  padding: 18px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: #050d20;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow: 0 2px 15px rgba(0, 180, 255, 0.08);
   z-index: 2;
-  background: rgba(3, 8, 22, .35);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 212, 255, .2);
 }
 
 .logo {
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  color: var(--texto);
   text-decoration: none;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
-.logo span:last-child {
-  color: var(--cian);
+.logo-numero {
+  color: var(--cian, #00d4ff);
 }
 
 .punto {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 9px;
+  width: 11px;
+  height: 11px;
+  margin-right: 10px;
   border-radius: 50%;
-  background: var(--cian);
-  box-shadow: 0 0 12px var(--cian);
+  background: #00d4ff;
+  box-shadow: 0 0 10px #00d4ff, 0 0 0 5px rgba(0, 212, 255, 0.12);
 }
 
 .estado {
-  color: #b8c7e6;
+  color: var(--gris-texto);
   font-size: 11px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
+/* ---------- Sección principal ---------- */
+
+/* ---------- Sección principal ---------- */
+
 .bienvenida {
-  min-height: 100vh;
+  flex: 1;
+  min-height: calc(100vh - 130px);
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 120px 20px 80px;
+  padding: 65px 20px;
+  position: relative;
+  overflow: hidden;
 
   background:
     linear-gradient(
-      rgba(3, 8, 22, .65),
-      rgba(3, 8, 22, .82)
+      rgba(2, 7, 19, 0.72),
+      rgba(2, 7, 19, 0.82)
     ),
-    url("fondopag.jpg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+    url("fondopag.jpg") center center / cover no-repeat;
 }
 
-.contenido {
-  max-width: 760px;
+/* ---------- Escudo ---------- */
+
+.escudo-contenedor {
+  width: 140px;
+  height: 140px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 22px;
-}
-
-.escudo {
-  width: 115px;
-  filter:
-    drop-shadow(0 0 14px var(--azul))
-    drop-shadow(0 0 30px var(--cian));
+  justify-content: center;
+  margin-bottom: 5px;
+  border-radius: 35px;
+  background: rgba(0, 180, 255, 0.10);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  box-shadow:
+    0 0 20px rgba(0, 180, 255, 0.15),
+    0 12px 30px rgba(0, 0, 0, 0.25);
   animation: flotar 4s ease-in-out infinite;
 }
 
+.escudo {
+  width: 95px;
+  height: auto;
+  filter:
+    drop-shadow(0 0 8px rgba(0, 212, 255, 0.45));
+}
+
 @keyframes flotar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
   50% {
-    transform: translateY(-12px);
+    transform: translateY(-8px);
   }
 }
 
+/* ---------- Etiqueta ---------- */
+
 .etiqueta {
-  color: var(--cian);
+  color: #00d4ff;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  line-height: 1.5;
 }
 
+/* ---------- Título ---------- */
+
 h1 {
-  font-size: clamp(35px, 6vw, 65px);
+  color: #e8f0ff;
+  font-size: clamp(35px, 6vw, 62px);
   font-weight: 900;
   line-height: 1.15;
 }
 
 h1 span {
   display: block;
-  color: var(--cian);
-  text-shadow: 0 0 22px rgba(0, 212, 255, .5);
+  color: #00d4ff;
+  margin-top: 7px;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.35);
 }
+
+/* ---------- Descripción ---------- */
 
 .descripcion {
   max-width: 580px;
-  color: #d0def5;
+  color: #b7c8e2;
   font-size: 17px;
   line-height: 1.8;
 }
+
+/* ---------- Botón de acceso ---------- */
 
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 18px;
+  min-width: 225px;
   margin-top: 12px;
-  padding: 16px 32px;
+  padding: 16px 30px;
   border-radius: 12px;
-  background: linear-gradient(110deg, var(--cian), var(--azul));
-  color: white;
+
+  background: linear-gradient(135deg, #2f6bff, #087eff);
+  color: #ffffff;
+
   text-decoration: none;
+  font-size: 15px;
   font-weight: 750;
-  box-shadow: 0 0 25px rgba(47, 107, 255, .5);
-  transition: .3s;
+
+  box-shadow:
+    0 0 15px rgba(47, 107, 255, 0.3),
+    0 8px 20px rgba(0, 0, 0, 0.25);
+
+  transition: background 0.3s ease, transform 0.3s ease,
+              box-shadow 0.3s ease;
 }
 
 .boton:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 35px rgba(0, 212, 255, .7);
+  background: linear-gradient(135deg, #1746c7, #0069d9);
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 22px rgba(0, 212, 255, 0.35),
+    0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.boton:focus-visible {
+  outline: 3px solid #00d4ff;
+  outline-offset: 4px;
 }
 
 .boton span {
   font-size: 22px;
+  transition: transform 0.3s ease;
 }
 
+.boton:hover span {
+  transform: translateX(5px);
+}
+
+/* ---------- Texto inferior ---------- */
+
 .pie {
-  color: #aabbd7;
+  color: #8299b9;
   font-size: 13px;
   margin-top: 8px;
 }
 
-footer {
-  position: absolute;
-  bottom: 15px;
+/* ---------- Pie de página ---------- */
+
+.footer {
   width: 100%;
+  padding: 20px;
   text-align: center;
-  color: #aabbd7;
+  color: #8299b9;
   font-size: 12px;
+  background: #050d20;
+  border-top: 1px solid rgba(0, 212, 255, 0.2);
 }
 
+/* ---------- Adaptación a celulares ---------- */
+
 @media (max-width: 600px) {
+
   .barra {
-    padding: 18px;
+    min-height: 68px;
+    padding: 16px 20px;
+  }
+
+  .logo {
+    font-size: 20px;
   }
 
   .estado {
     display: none;
   }
 
+  .bienvenida {
+    min-height: calc(100vh - 120px);
+    padding: 50px 22px;
+  }
+
+  .contenido {
+    gap: 18px;
+  }
+
+  .escudo-contenedor {
+    width: 115px;
+    height: 115px;
+    border-radius: 28px;
+  }
+
   .escudo {
-    width: 85px;
+    width: 78px;
+  }
+
+  .etiqueta {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 9vw, 43px);
   }
 
   .descripcion {
     font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .boton {
+    width: 100%;
+    max-width: 270px;
+    padding: 15px 22px;
+  }
+
+  .pie {
+    font-size: 12px;
+  }
+
+  .footer {
+    font-size: 11px;
+    padding: 17px;
   }
 }
+
+/* ---------- Accesibilidad ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
