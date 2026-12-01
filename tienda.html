@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALERTA360 | Tienda</title>
+  <link rel="stylesheet" href="acceso.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a href="#inicio" class="logo"><span class="punto"></span>ALERTA<span class="num">360</span></a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#kits">Kits</a>
+      <a href="#asesor">Asesor IA</a>
+    </nav>
+    <a href="index.html" class="btn-salir">Cerrar sesión</a>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero">
+
+      <!-- Escudo neón -->
+      <svg class="escudo" viewBox="0 0 200 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00d4ff"/>
+            <stop offset="100%" stop-color="#2f6bff"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 8 L188 40 V120 C188 175 150 214 100 232 C50 214 12 175 12 120 V40 Z"
+              fill="rgba(47,107,255,.12)" stroke="url(#neon)" stroke-width="6"/>
+        <path d="M62 120 L90 148 L140 92" fill="none"
+              stroke="url(#neon)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <h1 class="titulo">ALERTA<span>360</span></h1>
+      <p class="subtitulo">Seguridad tecnológica inteligente para tu hogar, negocio u oficina</p>
+
+      <div class="acciones">
+        <a href="#catalogo" class="btn-neon">Ver catálogo</a>
+        <a href="#asesor" class="btn-vidrio">🤖 Hablar con el asesor</a>
+      </div>
+
+      <!-- Tarjetas de cristal -->
+      <div class="servicios">
+        <div class="servicio"><span>🛡️</span>Seguridad</div>
+        <div class="servicio"><span>📹</span>Vigilancia</div>
+        <div class="servicio"><span>🔔</span>Alarmas</div>
+        <div class="servicio"><span>🖥️</span>Monitoreo</div>
+      </div>
+
+    </section>
+
+    <!-- CATÁLOGO -->
+<section id="catalogo" class="seccion">
+  <h2>Catálogo de <span>productos</span></h2>
+  <p class="seccion-sub">Cámaras, alarmas y sensores para cada necesidad.</p>
+
+  <div class="filtros" id="filtros"></div>
+  <div class="rejilla" id="lista-productos"></div>
+</section>
+      <div class="rejilla">
+
+        <article class="tarjeta">
+          <div class="icono">📷</div>
+          <span class="etiqueta">Cámaras</span>
+          <h3>Cámara Wi-Fi interior 2K</h3>
+          <p class="desc">Visión nocturna, audio bidireccional y detección de movimiento.</p>
+          <p class="precio">$129.000</p>
+          <button type="button" class="btn-neon">Agregar al carrito</button>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">🚨</div>
+          <span class="etiqueta">Alarmas</span>
+          <h3>Alarma inalámbrica con sirena</h3>
+          <p class="desc">Sirena de 110 dB, control remoto y aviso a tu celular.</p>
+          <p class="precio">$179.000</p>
+          <button type="button" class="btn-neon">Agregar al carrito</button>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">📡</div>
+          <span class="etiqueta">Sensores</span>
+          <h3>Sensor de movimiento PIR</h3>
+          <p class="desc">Detecta presencia hasta 10 metros, con bajo consumo.</p>
+          <p class="precio">$59.000</p>
+          <button type="button" class="btn-neon">Agregar al carrito</button>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="kits" class="seccion">
+      <h2>Kits de <span>seguridad</span></h2>
+    </section>
+
+    <section id="asesor" class="seccion">
+      <h2>Asesor <span>virtual</span></h2>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ALERTA360 · Proyecto académico</p>
+  </footer>
+    <script src="tienda.js"></script>
+</body>
+
+</body>
+</html>
