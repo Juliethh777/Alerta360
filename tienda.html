@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALERTA360 | Tienda</title>
   <link rel="stylesheet" href="acceso.css">
+  <link rel="stylesheet" href="tienda.css">
 </head>
 <body>
 
@@ -15,6 +16,7 @@
       <a href="#kits">Kits</a>
       <a href="#asesor">Asesor IA</a>
     </nav>
+    <a href="#catalogo" class="btn-carrito">🛒 <span id="contador-carrito">0</span></a>
     <a href="index.html" class="btn-salir">Cerrar sesión</a>
   </header>
 
@@ -55,44 +57,28 @@
     </section>
 
     <!-- CATÁLOGO -->
-<section id="catalogo" class="seccion">
-  <h2>Catálogo de <span>productos</span></h2>
-  <p class="seccion-sub">Cámaras, alarmas y sensores para cada necesidad.</p>
+<section id="catalogo" class="seccion catalogo-claro">
 
-  <div class="filtros" id="filtros"></div>
+  <div class="cat-tiles" id="categorias"></div>
+
+  <div class="cat-cabecera">
+    <h2 id="titulo-catalogo">PRODUCTOS DESTACADOS</h2>
+    <div class="tabs" id="tabs"></div>
+    <input type="search" id="buscador" class="buscador" placeholder="Buscar producto...">
+  </div>
+
   <div class="rejilla" id="lista-productos"></div>
+  <p id="sin-resultados" class="vacio" hidden>No encontramos productos con ese filtro.</p>
+
+  <div class="beneficios">
+    <div><strong>🏅 Garantía</strong><small>En todos los productos</small></div>
+    <div><strong>🚚 Envíos rápidos</strong><small>A toda Colombia</small></div>
+    <div><strong>🔄 Devoluciones fáciles</strong><small>Cambios sin complicaciones</small></div>
+    <div><strong>🎧 Asesoría técnica</strong><small>Te ayudamos a elegir</small></div>
+    <div><strong>🔒 Pagos seguros</strong><small>PSE, tarjetas y efectivo</small></div>
+  </div>
+
 </section>
-      <div class="rejilla">
-
-        <article class="tarjeta">
-          <div class="icono">📷</div>
-          <span class="etiqueta">Cámaras</span>
-          <h3>Cámara Wi-Fi interior 2K</h3>
-          <p class="desc">Visión nocturna, audio bidireccional y detección de movimiento.</p>
-          <p class="precio">$129.000</p>
-          <button type="button" class="btn-neon">Agregar al carrito</button>
-        </article>
-
-        <article class="tarjeta">
-          <div class="icono">🚨</div>
-          <span class="etiqueta">Alarmas</span>
-          <h3>Alarma inalámbrica con sirena</h3>
-          <p class="desc">Sirena de 110 dB, control remoto y aviso a tu celular.</p>
-          <p class="precio">$179.000</p>
-          <button type="button" class="btn-neon">Agregar al carrito</button>
-        </article>
-
-        <article class="tarjeta">
-          <div class="icono">📡</div>
-          <span class="etiqueta">Sensores</span>
-          <h3>Sensor de movimiento PIR</h3>
-          <p class="desc">Detecta presencia hasta 10 metros, con bajo consumo.</p>
-          <p class="precio">$59.000</p>
-          <button type="button" class="btn-neon">Agregar al carrito</button>
-        </article>
-
-      </div>
-    </section>
 
     <section id="kits" class="seccion">
       <h2>Kits de <span>seguridad</span></h2>
@@ -107,8 +93,7 @@
   <footer>
     <p>© 2026 ALERTA360 · Proyecto académico</p>
   </footer>
-    <script src="tienda.js"></script>
-</body>
 
+  <script src="tienda.js"></script>
 </body>
 </html>

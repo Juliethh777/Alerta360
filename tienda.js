@@ -1,69 +1,141 @@
-// ---------- Datos: lista de productos ----------
 const productos = [
-  { id: "p1",  nombre: "Cámara Wi-Fi interior 2K",       categoria: "Cámaras",    icono: "📷", precio: 129000, desc: "Visión nocturna, audio bidireccional y detección de movimiento." },
-  { id: "p2",  nombre: "Cámara exterior 4MP",            categoria: "Cámaras",    icono: "📹", precio: 289000, desc: "Resistente a la lluvia, ideal para fachadas y parqueaderos." },
-  { id: "p3",  nombre: "Cámara domo 360°",               categoria: "Cámaras",    icono: "🎥", precio: 199000, desc: "Giro panorámico y seguimiento automático de movimiento." },
-  { id: "p4",  nombre: "Alarma inalámbrica con sirena",  categoria: "Alarmas",    icono: "🚨", precio: 179000, desc: "Sirena de 110 dB, control remoto y aviso a tu celular." },
-  { id: "p5",  nombre: "Panel de alarma con teclado",    categoria: "Alarmas",    icono: "🔔", precio: 349000, desc: "Central para hasta 32 zonas, con batería de respaldo." },
-  { id: "p6",  nombre: "Sirena exterior con luz",        categoria: "Alarmas",    icono: "📢", precio: 99000,  desc: "Alerta sonora y luminosa para disuadir intrusos." },
-  { id: "p7",  nombre: "Sensor de movimiento PIR",       categoria: "Sensores",   icono: "📡", precio: 59000,  desc: "Detecta presencia hasta 10 metros, con bajo consumo." },
-  { id: "p8",  nombre: "Sensor de puerta y ventana",     categoria: "Sensores",   icono: "🚪", precio: 39000,  desc: "Avisa al instante cuando se abre un acceso." },
-  { id: "p9",  nombre: "Sensor de humo y gas",           categoria: "Sensores",   icono: "🔥", precio: 89000,  desc: "Protección contra incendios y fugas de gas." },
-  { id: "p10", nombre: "Cerradura inteligente",          categoria: "Accesorios", icono: "🔐", precio: 459000, desc: "Acceso por huella, clave y aplicación." },
-  { id: "p11", nombre: "Timbre con video",               categoria: "Accesorios", icono: "🔔", precio: 219000, desc: "Mira y habla con quien llega desde tu celular." },
-  { id: "p12", nombre: "Disco duro 2 TB",                categoria: "Accesorios", icono: "💾", precio: 249000, desc: "Almacenamiento continuo para grabar tus cámaras." }
+  { id: 1, nombre: "Cámara Wi-Fi interior 2K", categoria: "Cámaras", icono: "📷",
+    precio: 129000, precioAnterior: 159000, tags: ["destacados", "vendidos", "ofertas"] },
+  { id: 2, nombre: "Cámara exterior resistente al agua IP66", categoria: "Cámaras", icono: "📹",
+    precio: 219000, tags: ["destacados", "nuevos"] },
+  { id: 3, nombre: "Alarma inalámbrica con sirena 110 dB", categoria: "Alarmas", icono: "🚨",
+    precio: 179000, tags: ["destacados", "vendidos"] },
+  { id: 4, nombre: "Kit de alarma para puertas y ventanas", categoria: "Alarmas", icono: "🔔",
+    precio: 249000, precioAnterior: 289000, tags: ["destacados", "ofertas"] },
+  { id: 5, nombre: "Sensor de movimiento PIR", categoria: "Sensores", icono: "📡",
+    precio: 59000, tags: ["vendidos", "nuevos"] },
+  { id: 6, nombre: "Sensor de humo inteligente", categoria: "Sensores", icono: "🔥",
+    precio: 89000, tags: ["destacados", "nuevos"] }
 ];
 
-// ---------- Utilidad: 129000 -> "$129.000" ----------
-function pesos(numero) {
-  return "$" + numero.toLocaleString("es-CO");
+const iconosCategoria = { "Cámaras": "📷", "Alarmas": "🚨", "Sensores": "📡" };
+
+const tabs = [
+  { id: "destacados", nombre: "Destacados", titulo: "PRODUCTOS DESTACADOS" },
+  { id: "vendidos",   nombre: "Más vendidos", titulo: "MÁS VENDIDOS" },
+  { id: "nuevos",     nombre: "Nuevos", titulo: "PRODUCTOS NUEVOS" },
+  { id: "ofertas",    nombre: "Ofertas", titulo: "OFERTAS DEL MES" }
+];
+
+const CLAVE_CARRITO = "alerta360_carrito";
+let tabActiva = "destacados";
+let categoriaActiva = null; // null = todas
+let textoBusqueda = "";
+
+const contenedor = document.getElementById("lista-productos");
+const contCategorias = document.getElementById("categorias");
+const contTabs = document.getElementById("tabs");
+const titulo = document.getElementById("titulo-catalogo");
+const buscador = document.getElementById("buscador");
+const sinResultados = document.getElementById("sin-resultados");
+const contador = document.getElementById("contador-carrito");
+
+/* ---------- Utilidades ---------- */
+const formatearPrecio = v => "$" + v.toLocaleString("es-CO");
+
+function leerCarrito() {
+  try { return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || []; }
+  catch { return []; }
+}
+function guardarCarrito(c) {
+  try { localStorage.setItem(CLAVE_CARRITO, JSON.stringify(c)); } catch {}
 }
 
-// ---------- Dibujar las tarjetas ----------
-const contenedorProductos = document.getElementById("lista-productos");
-
-function pintarProductos(categoria) {
-  contenedorProductos.innerHTML = "";
-
-  const lista = productos.filter(function (p) {
-    return categoria === "Todos" || p.categoria === categoria;
-  });
-
-  lista.forEach(function (p) {
-    contenedorProductos.innerHTML += `
-      <article class="tarjeta">
-        <div class="icono">${p.icono}</div>
-        <span class="etiqueta">${p.categoria}</span>
-        <h3>${p.nombre}</h3>
-        <p class="desc">${p.desc}</p>
-        <p class="precio">${pesos(p.precio)}</p>
-        <button type="button" class="btn-neon" data-id="${p.id}">Agregar al carrito</button>
-      </article>`;
-  });
+/* ---------- Carrito ---------- */
+function actualizarContador() {
+  contador.textContent = leerCarrito().reduce((s, i) => s + i.cantidad, 0);
+}
+function agregarAlCarrito(id) {
+  const carrito = leerCarrito();
+  const item = carrito.find(i => i.id === id);
+  item ? item.cantidad++ : carrito.push({ id, cantidad: 1 });
+  guardarCarrito(carrito);
+  actualizarContador();
 }
 
-// ---------- Botones de filtro ----------
-const contenedorFiltros = document.getElementById("filtros");
-const categorias = ["Todos", "Cámaras", "Alarmas", "Sensores", "Accesorios"];
-
-function pintarFiltros(activa) {
-  contenedorFiltros.innerHTML = "";
-
-  categorias.forEach(function (cat) {
-    const boton = document.createElement("button");
-    boton.type = "button";
-    boton.textContent = cat;
-    boton.className = "filtro" + (cat === activa ? " activo" : "");
-
-    boton.addEventListener("click", function () {
-      pintarFiltros(cat);
-      pintarProductos(cat);
-    });
-
-    contenedorFiltros.appendChild(boton);
-  });
+/* ---------- Render ---------- */
+function renderizarCategorias() {
+  const cats = [...new Set(productos.map(p => p.categoria))];
+  contCategorias.innerHTML = cats.map(c => `
+    <button type="button" class="cat-tile ${c === categoriaActiva ? "activo" : ""}" data-cat="${c}">
+      <span>
+        <strong>${c}</strong>
+        <small>Ver productos →</small>
+      </span>
+      <em>${iconosCategoria[c] || "📦"}</em>
+    </button>`).join("");
 }
 
-// ---------- Al abrir la página ----------
-pintarFiltros("Todos");
-pintarProductos("Todos");
+function renderizarTabs() {
+  contTabs.innerHTML = tabs.map(t => `
+    <button type="button" class="tab ${t.id === tabActiva ? "activo" : ""}" data-tab="${t.id}">${t.nombre}</button>
+  `).join("");
+  titulo.textContent = tabs.find(t => t.id === tabActiva).titulo;
+}
+
+function renderizarProductos() {
+  const texto = textoBusqueda.trim().toLowerCase();
+  const visibles = productos.filter(p =>
+    p.tags.includes(tabActiva) &&
+    (!categoriaActiva || p.categoria === categoriaActiva) &&
+    p.nombre.toLowerCase().includes(texto)
+  );
+
+  contenedor.innerHTML = visibles.map(p => `
+    <article class="prod">
+      ${p.precioAnterior ? '<span class="badge">OFERTA</span>' : ""}
+      <div class="prod-img">${p.icono}</div>
+      <h3>${p.nombre}</h3>
+      <div class="prod-pie">
+        <div class="prod-precios">
+          ${p.precioAnterior ? `<s>${formatearPrecio(p.precioAnterior)}</s>` : ""}
+          <b>${formatearPrecio(p.precio)}</b>
+        </div>
+        <button type="button" class="btn-cart" data-id="${p.id}" aria-label="Agregar al carrito">🛒</button>
+      </div>
+    </article>
+  `).join("");
+
+  sinResultados.hidden = visibles.length > 0;
+}
+
+/* ---------- Eventos ---------- */
+contCategorias.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  categoriaActiva = categoriaActiva === b.dataset.cat ? null : b.dataset.cat; // clic otra vez = quitar filtro
+  renderizarCategorias();
+  renderizarProductos();
+});
+
+contTabs.addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]");
+  if (!b) return;
+  tabActiva = b.dataset.tab;
+  renderizarTabs();
+  renderizarProductos();
+});
+
+buscador.addEventListener("input", () => {
+  textoBusqueda = buscador.value;
+  renderizarProductos();
+});
+
+contenedor.addEventListener("click", e => {
+  const b = e.target.closest("[data-id]");
+  if (!b) return;
+  agregarAlCarrito(Number(b.dataset.id));
+  b.textContent = "✓";
+  setTimeout(() => (b.textContent = "🛒"), 800);
+});
+
+/* ---------- Inicio ---------- */
+renderizarCategorias();
+renderizarTabs();
+renderizarProductos();
+actualizarContador();
