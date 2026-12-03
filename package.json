@@ -4,7 +4,9 @@
   "description": "Plataforma web de seguridad tecnológica con catálogo, carrito de compras y asesor virtual con IA.",
   "main": "acceso.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
   "repository": {
     "type": "git",

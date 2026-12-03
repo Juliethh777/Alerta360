@@ -149,6 +149,8 @@ function actualizarContador() {
     (suma, item) => suma + Number(item.cantidad),
     0
   );
+
+  renderizarCarrito();
 }
 
 function agregarAlCarrito(id) {
@@ -193,8 +195,18 @@ function renderizarCategorias() {
   `).join("");
 }
 
-/* ---------- Catálogo: tarjetas ---------- */
 function tarjetaProducto(producto) {
+  const imagenes = {
+    1: "https://images.unsplash.com/photo-1558002038-1055907df827?w=700",
+    2: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=700",
+    3: "https://images.unsplash.com/photo-1558008258-3256797b43f3?w=700",
+    4: "https://images.unsplash.com/photo-1558008258-3256797b43f3?w=700",
+    5: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700",
+    6: "https://images.unsplash.com/photo-1581093458791-9d42e3c9f6c3?w=700"
+  };
+
+  const imagen = producto.imagen || imagenes[producto.id];
+
   return `
     <article class="prod">
 
@@ -203,21 +215,31 @@ function tarjetaProducto(producto) {
         : ""
       }
 
-      <div class="prod-img">${esc(producto.icono || "📦")}</div>
+      .prod-img {
+  height: 150px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a1730;
+  border: 1px solid rgba(0, 212, 255, .25);
+  border-radius: 13px;
+  margin-bottom: 16px;
+}
+
+.producto-icono {
+  font-size: 55px;
+}
 
       <h3>${esc(producto.nombre)}</h3>
 
       <div class="prod-pie">
-
         <div class="prod-precios">
-
           ${producto.precioAnterior
             ? `<s>${formatearPrecio(producto.precioAnterior)}</s>`
             : ""
           }
-
           <b>${formatearPrecio(producto.precio)}</b>
-
         </div>
 
         <button
@@ -228,9 +250,7 @@ function tarjetaProducto(producto) {
         >
           🛒
         </button>
-
       </div>
-
     </article>
   `;
 }
@@ -796,3 +816,108 @@ contenedor.addEventListener("click", evento => {
 renderizarCategorias();
 renderizarProductos();
 actualizarContador();
+
+/* =====================================================
+   CARRITO DE COMPRAS Y TOTAL
+   ===================================================== */
+
+function renderizarCarrito() {
+  const contenedorCarrito = document.getElementById("carrito-productos");
+  const vacio = document.getElementById("carrito-vacio");
+  const resumen = document.getElementById("carrito-resumen");
+
+  if (!contenedorCarrito) return;
+
+  const carrito = leerCarrito();
+
+  let total = 0;
+
+  const detalle = carrito.map(item => {
+    const producto = productos.find(p => p.id === Number(item.id));
+
+    if (!producto) return "";
+
+    const cantidad = Number(item.cantidad);
+    const subtotal = producto.precio * cantidad;
+
+    total += subtotal;
+
+    return `
+      <div class="fila-admin" style="margin-bottom:12px;">
+        <div>
+          <strong>${esc(producto.icono)} ${esc(producto.nombre)}</strong>
+          <p>Precio: ${formatearPrecio(producto.precio)}</p>
+          <p>Subtotal: <strong>${formatearPrecio(subtotal)}</strong></p>
+
+          <button type="button" data-restar="${producto.id}">−</button>
+          <strong>${cantidad}</strong>
+          <button type="button" data-sumar="${producto.id}">+</button>
+          <button type="button" data-quitar="${producto.id}">Eliminar</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  contenedorCarrito.innerHTML = detalle;
+
+  const tieneProductos = total > 0;
+
+  vacio.hidden = tieneProductos;
+  resumen.hidden = !tieneProductos;
+
+  document.getElementById("carrito-subtotal").textContent =
+    formatearPrecio(total);
+
+  document.getElementById("carrito-total").textContent =
+    formatearPrecio(total);
+}
+
+// Botones para cambiar cantidades y eliminar productos
+document.getElementById("carrito-productos")?.addEventListener("click", evento => {
+  const boton = evento.target.closest("button");
+
+  if (!boton) return;
+
+  const id = Number(
+    boton.dataset.sumar ||
+    boton.dataset.restar ||
+    boton.dataset.quitar
+  );
+
+  let carrito = leerCarrito();
+  const item = carrito.find(p => Number(p.id) === id);
+
+  if (!item) return;
+
+  if (boton.dataset.sumar !== undefined) {
+    item.cantidad++;
+  }
+
+  if (boton.dataset.restar !== undefined) {
+    item.cantidad--;
+
+    if (item.cantidad <= 0) {
+      carrito = carrito.filter(p => Number(p.id) !== id);
+    }
+  }
+
+  if (boton.dataset.quitar !== undefined) {
+    carrito = carrito.filter(p => Number(p.id) !== id);
+  }
+
+  guardarCarrito(carrito);
+  actualizarContador();
+  renderizarCarrito();
+});
+
+// Vaciar carrito
+document.getElementById("vaciar-carrito")?.addEventListener("click", () => {
+  if (!confirm("¿Deseas vaciar todo el carrito?")) return;
+
+  guardarCarrito([]);
+  actualizarContador();
+  renderizarCarrito();
+});
+
+// Mostrar carrito al cargar la tienda
+renderizarCarrito();

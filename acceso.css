@@ -695,3 +695,11 @@ a:focus-visible {
     opacity: 0.4;
   }
 }
+
+body {
+    background-image: url("fondo-alerta360.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}

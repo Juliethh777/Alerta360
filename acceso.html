@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,12 +17,8 @@
 
   <main class="acceso">
 
-    <!-- Elementos decorativos eliminados para mantener
-         una presentación limpia y centrada -->
-
     <section class="acceso-caja">
 
-      <!-- Icono de usuario -->
       <div class="avatar-usuario">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="8" r="4"
@@ -37,13 +32,12 @@
         </svg>
       </div>
 
-      <!-- Logo -->
       <div class="encabezado-acceso">
         <h1>ALERTA<span>360</span></h1>
         <p>Seguridad inteligente para todos</p>
       </div>
 
-      <!-- Pestañas -->
+      <!-- PESTAÑAS -->
       <div class="pestanas">
         <button
           type="button"
@@ -62,7 +56,7 @@
         </button>
       </div>
 
-      <!-- LOGIN -->
+      <!-- INICIO DE SESIÓN -->
       <form id="form-login" class="vista" data-vista="login">
 
         <h2>Inicia sesión</h2>
@@ -168,8 +162,8 @@
           <input
             type="password"
             id="reg-clave"
-            placeholder="Mínimo 6 caracteres"
-            minlength="6"
+            placeholder="Mínimo 8 caracteres"
+            minlength="8"
             autocomplete="new-password"
             required
           >
@@ -189,7 +183,7 @@
           type="password"
           id="reg-clave2"
           placeholder="Repite la contraseña"
-          minlength="6"
+          minlength="8"
           autocomplete="new-password"
           required
         >
@@ -200,6 +194,66 @@
         </button>
 
         <p class="mensaje" id="registro-mensaje" aria-live="polite"></p>
+
+        <div class="seguridad">
+          <span aria-hidden="true">♢</span>
+          ALERTA360 · Seguridad en tus manos
+        </div>
+
+      </form>
+
+      <!-- VERIFICACIÓN DEL CORREO -->
+      <form
+        id="form-verificar"
+        class="vista"
+        data-vista="verificar"
+        hidden
+      >
+
+        <h2>Verifica tu correo</h2>
+
+        <p class="subtitulo">
+          Hemos enviado un código de seis dígitos a tu correo electrónico.
+        </p>
+
+        <label for="verif-correo">Correo electrónico</label>
+
+        <input
+          type="email"
+          id="verif-correo"
+          autocomplete="email"
+          readonly
+          required
+        >
+
+        <label for="verif-codigo">Código de verificación</label>
+
+        <input
+          type="text"
+          id="verif-codigo"
+          placeholder="Ejemplo: 123456"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          autocomplete="one-time-code"
+          required
+        >
+
+        <button type="submit" class="btn">
+          Verificar cuenta
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="mensaje" id="verificar-mensaje" aria-live="polite"></p>
+
+        <p class="texto-registro">
+          ¿No recibiste el código?
+          Revisa también la carpeta de spam.
+        </p>
+
+        <a href="#" class="enlace" data-ir="registro">
+          ← Volver al registro
+        </a>
 
         <div class="seguridad">
           <span aria-hidden="true">♢</span>
@@ -272,3 +326,4 @@
 
 </body>
 </html>
+

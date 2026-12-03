@@ -129,6 +129,56 @@
         No encontramos productos con ese filtro.
       </p>
 
+
+
+<section id="carrito-seccion" class="carrito-card">
+  <div class="carrito-encabezado">
+    <div>
+      <span class="carrito-etiqueta">TUS PRODUCTOS</span>
+      <h2>🛒 Mi carrito</h2>
+      <p>Revisa los productos que elegiste.</p>
+    </div>
+    <span class="carrito-icono">🛍️</span>
+  </div>
+
+  <div id="carrito-productos"></div>
+
+  <div id="carrito-vacio" class="carrito-vacio">
+    <span>🛒</span>
+    <p>Tu carrito está vacío</p>
+    <small>Agrega productos del catálogo para comenzar.</small>
+  </div>
+
+  <div id="carrito-resumen" class="carrito-resumen" hidden>
+    <div class="carrito-linea">
+      <span>Subtotal</span>
+      <strong id="carrito-subtotal">$0</strong>
+    </div>
+
+    <div class="carrito-linea carrito-total">
+      <span>Total a pagar</span>
+      <strong id="carrito-total">$0</strong>
+    </div>
+
+    <button type="button" id="vaciar-carrito">
+      Vaciar carrito
+    </button>
+  </div>
+</section>
+
+
+  <div id="carrito-productos"></div>
+
+  <p id="carrito-vacio">Tu carrito está vacío.</p>
+
+  <div id="carrito-resumen" hidden>
+    <p>Subtotal: <strong id="carrito-subtotal">$0</strong></p>
+    <h3>Total: <strong id="carrito-total">$0</strong></h3>
+    <button type="button" id="vaciar-carrito">Vaciar carrito</button>
+  </div>
+</section>
+
+
       <div class="beneficios">
         <div>
           <strong>🏅 Garantía</strong>
