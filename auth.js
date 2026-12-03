@@ -8,21 +8,39 @@
 
 function sesionActual() {
   try {
-    const sesion = JSON.parse(localStorage.getItem("sesion"));
+    const datos = localStorage.getItem("sesion");
+
+    if (!datos) return null;
+
+    const sesion = JSON.parse(datos);
 
     if (
       !sesion ||
       typeof sesion !== "object" ||
-      !sesion.correo ||
-      !sesion.nombre
+      typeof sesion.correo !== "string" ||
+      typeof sesion.nombre !== "string" ||
+      !sesion.correo.trim() ||
+      !sesion.nombre.trim()
     ) {
+      localStorage.removeItem("sesion");
       return null;
     }
 
-    // Normalizar el correo.
-    sesion.correo = sesion.correo.trim().toLowerCase();
+    // Comprobar vencimiento si existe una fecha configurada.
+    if (
+      sesion.expira &&
+      Date.now() > Number(sesion.expira)
+    ) {
+      localStorage.removeItem("sesion");
+      return null;
+    }
 
-    // El administrador se identifica por su correo reservado.
+    // Normalizar información.
+    sesion.correo = sesion.correo.trim().toLowerCase();
+    sesion.nombre = sesion.nombre.trim();
+
+    // Identificación visual del rol.
+    // IMPORTANTE: esto NO autoriza operaciones reales.
     sesion.rol =
       sesion.correo === "admin@alerta360.com"
         ? "admin"
@@ -32,6 +50,7 @@ function sesionActual() {
 
   } catch (error) {
     console.error("Error al comprobar la sesión:", error);
+    localStorage.removeItem("sesion");
     return null;
   }
 }
