@@ -26,6 +26,12 @@ function sesionActual() {
       return null;
     }
 
+    // La sesión debe haber pasado por la verificación MFA.
+    if (sesion.mfa !== true) {
+      localStorage.removeItem("sesion");
+      return null;
+    }
+
     // Comprobar vencimiento si existe una fecha configurada.
     if (
       sesion.expira &&

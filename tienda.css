@@ -858,6 +858,11 @@ input:focus-visible {
 }
 
 @media (max-width: 600px) {
+  .carrito-vista {
+    padding: 105px 15px 35px;
+    background-attachment: scroll;
+  }
+
   .barra {
     gap: 10px;
   }
@@ -1340,6 +1345,27 @@ input:focus-visible {
 
 /* ===== CARRITO MODERNO ALERTA360 ===== */
 
+.carrito-vista {
+  min-height: 100vh;
+  padding: 125px clamp(20px, 5vw, 75px) 50px;
+
+  background-color: #030816;
+  background-image:
+    linear-gradient(
+      rgba(3, 8, 22, 0.76),
+      rgba(3, 8, 22, 0.86)
+    ),
+    url("fondopag.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.carrito-vista .carrito-card {
+  margin: 0 auto;
+}
+
 .carrito-card {
   max-width: 950px;
   margin: 55px auto 35px;
@@ -1349,6 +1375,11 @@ input:focus-visible {
   border-radius: 20px;
   box-shadow: 0 12px 35px rgba(0, 0, 0, .3);
   color: var(--texto);
+}
+
+.carrito-seguir {
+  display: inline-block;
+  margin-top: 22px;
 }
 
 .carrito-encabezado {

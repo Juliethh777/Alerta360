@@ -122,6 +122,130 @@
 
       </form>
 
+      <!-- MFA: CONFIGURACIÓN -->
+      <form
+        id="form-mfa-configurar"
+        class="vista"
+        data-vista="mfa-configurar"
+        hidden
+      >
+
+        <h2>Activa la verificación en dos pasos</h2>
+
+        <p class="subtitulo">
+          Sigue estos pasos con la app <strong>Google Authenticator</strong>.
+        </p>
+
+        <ol class="mfa-pasos">
+          <li>Instala Google Authenticator en tu teléfono.</li>
+          <li>Abre la app y toca <strong>+</strong> → <strong>Escanear código QR</strong>.</li>
+          <li>Escanea este código:</li>
+        </ol>
+
+        <div
+          id="mfa-qr"
+          class="mfa-qr"
+          aria-label="Código QR para Google Authenticator"
+        ></div>
+
+        <p class="mfa-aviso">
+          El código no se envía por correo ni por SMS: lo genera la app
+          en tu teléfono.
+        </p>
+
+        <label for="mfa-config-codigo">Código de Google Authenticator</label>
+
+        <input
+          type="text"
+          id="mfa-config-codigo"
+          placeholder="Ejemplo: 123456"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          autocomplete="one-time-code"
+          required
+        >
+
+        <button type="submit" class="btn">
+          Activar MFA
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="mensaje" id="mfa-config-mensaje" aria-live="polite"></p>
+
+        <details class="mfa-manual">
+          <summary>¿No puedes escanear el QR? Usa la clave manual</summary>
+
+          <p>Escribe esta clave en Google Authenticator:</p>
+
+          <code id="mfa-secreto"></code>
+
+          <button type="button" id="mfa-copiar" class="mfa-copiar">
+            Copiar clave
+          </button>
+
+          <a id="mfa-abrir-app" class="mfa-app" href="#">
+            Abrir en Google Authenticator (celular)
+          </a>
+        </details>
+
+        <a href="#" class="enlace" data-ir="login">
+          ← Cancelar
+        </a>
+
+        <div class="seguridad">
+          <span aria-hidden="true">♢</span>
+          ALERTA360 · Seguridad en tus manos
+        </div>
+
+      </form>
+
+      <!-- MFA: VERIFICACIÓN -->
+      <form
+        id="form-mfa-verificar"
+        class="vista"
+        data-vista="mfa-verificar"
+        hidden
+      >
+
+        <h2>Verificación en dos pasos</h2>
+
+        <p class="subtitulo">
+          Abre Google Authenticator y escribe el código de 6 dígitos
+          de <strong id="mfa-correo"></strong>.
+        </p>
+
+        <label for="mfa-verificar-codigo">Código de Google Authenticator</label>
+
+        <input
+          type="text"
+          id="mfa-verificar-codigo"
+          placeholder="Ejemplo: 123456"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          autocomplete="one-time-code"
+          required
+        >
+
+        <button type="submit" class="btn">
+          Verificar y entrar
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="mensaje" id="mfa-verificar-mensaje" aria-live="polite"></p>
+
+        <a href="#" class="enlace" data-ir="login">
+          ← Volver a iniciar sesión
+        </a>
+
+        <div class="seguridad">
+          <span aria-hidden="true">♢</span>
+          ALERTA360 · Seguridad en tus manos
+        </div>
+
+      </form>
+
       <!-- REGISTRO -->
       <form
         id="form-registro"
@@ -202,66 +326,6 @@
 
       </form>
 
-      <!-- VERIFICACIÓN DEL CORREO -->
-      <form
-        id="form-verificar"
-        class="vista"
-        data-vista="verificar"
-        hidden
-      >
-
-        <h2>Verifica tu correo</h2>
-
-        <p class="subtitulo">
-          Hemos enviado un código de seis dígitos a tu correo electrónico.
-        </p>
-
-        <label for="verif-correo">Correo electrónico</label>
-
-        <input
-          type="email"
-          id="verif-correo"
-          autocomplete="email"
-          readonly
-          required
-        >
-
-        <label for="verif-codigo">Código de verificación</label>
-
-        <input
-          type="text"
-          id="verif-codigo"
-          placeholder="Ejemplo: 123456"
-          inputmode="numeric"
-          maxlength="6"
-          pattern="[0-9]{6}"
-          autocomplete="one-time-code"
-          required
-        >
-
-        <button type="submit" class="btn">
-          Verificar cuenta
-          <span aria-hidden="true">→</span>
-        </button>
-
-        <p class="mensaje" id="verificar-mensaje" aria-live="polite"></p>
-
-        <p class="texto-registro">
-          ¿No recibiste el código?
-          Revisa también la carpeta de spam.
-        </p>
-
-        <a href="#" class="enlace" data-ir="registro">
-          ← Volver al registro
-        </a>
-
-        <div class="seguridad">
-          <span aria-hidden="true">♢</span>
-          ALERTA360 · Seguridad en tus manos
-        </div>
-
-      </form>
-
       <!-- RECUPERAR CONTRASEÑA -->
       <form
         id="form-recuperar"
@@ -293,8 +357,8 @@
           <input
             type="password"
             id="rec-clave"
-            placeholder="Mínimo 6 caracteres"
-            minlength="6"
+            placeholder="Mínimo 8 caracteres"
+            minlength="8"
             autocomplete="new-password"
           >
 
@@ -322,6 +386,7 @@
 
   </main>
 
+  <script src="qrcode.min.js"></script>
   <script src="acceso.js"></script>
 
 </body>

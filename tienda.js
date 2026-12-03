@@ -145,11 +145,6 @@ function guardarCarrito(carrito) {
 }
 
 function actualizarContador() {
-  contador.textContent = leerCarrito().reduce(
-    (suma, item) => suma + Number(item.cantidad),
-    0
-  );
-
   renderizarCarrito();
 }
 
@@ -215,21 +210,21 @@ function tarjetaProducto(producto) {
         : ""
       }
 
-      .prod-img {
-  height: 150px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0a1730;
-  border: 1px solid rgba(0, 212, 255, .25);
-  border-radius: 13px;
-  margin-bottom: 16px;
-}
+      <div class="prod-img">
+        <span class="producto-icono" ${imagen ? "hidden" : ""}>
+          ${esc(producto.icono || "📦")}
+        </span>
 
-.producto-icono {
-  font-size: 55px;
-}
+        ${imagen
+          ? `<img
+               src="${esc(imagen)}"
+               alt="${esc(producto.nombre)}"
+               loading="lazy"
+               onerror="this.style.display='none';this.previousElementSibling.hidden=false"
+             >`
+          : ""
+        }
+      </div>
 
       <h3>${esc(producto.nombre)}</h3>
 
@@ -408,6 +403,7 @@ contenedor.addEventListener("click", evento => {
     renderizarCategorias();
     renderizarProductos();
     pintarLista();
+    actualizarContador();
   }
 
   /* Agregar producto */
@@ -828,7 +824,21 @@ function renderizarCarrito() {
 
   if (!contenedorCarrito) return;
 
-  const carrito = leerCarrito();
+  const carritoGuardado = leerCarrito();
+
+  // Si el administrador eliminó un producto, se retira del carrito.
+  const carrito = carritoGuardado.filter(item =>
+    productos.some(producto => producto.id === Number(item.id))
+  );
+
+  if (carrito.length !== carritoGuardado.length) {
+    guardarCarrito(carrito);
+  }
+
+  contador.textContent = carrito.reduce(
+    (suma, item) => suma + Number(item.cantidad),
+    0
+  );
 
   let total = 0;
 
